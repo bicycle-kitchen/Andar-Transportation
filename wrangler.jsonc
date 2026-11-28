@@ -1,6 +1,6 @@
 // Tells Cloudflare how to serve the site.
 {
-  "name": "andar-transportation-site",
+  "name": "andar-transportation",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
