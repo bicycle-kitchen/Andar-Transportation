@@ -44,7 +44,6 @@ Navy #142A50 · logo blue #3286C0 (large text/icons only) · light blue #51B4DB
 ## Open items
 
 - The phone number in `settings.yml` is a placeholder.
-- Web3Forms key not set yet (Angel gets it at web3forms.com with his Gmail).
 - Ride requests include addresses and appointment info. Neither Web3Forms nor a
   free Gmail account is HIPAA-covered; if Andar bills insurance/Medi-Cal, consider
   Bambi's request form or a HIPAA-covered service instead.
