@@ -20,9 +20,12 @@ Wildomar, and Lake Elsinore (Southwest Riverside County).
   `preview` builds a separate test copy.
 - Editable content: `src/content/settings.yml` (phone, email, cities, form
   destination) and `src/content/faq.yml`.
-- Request form: `src/pages/request-a-ride.astro`. Where it sends is set by
-  `request_form_action` in `settings.yml`. While that's empty, submitting shows a
-  "please call us" message and sends nothing.
+- Request form: `src/pages/request-a-ride.astro`. Requests are emailed to Angel
+  (andar.transportation@gmail.com) through Web3Forms. The key is
+  `web3forms_access_key` in `settings.yml`; while it's empty, submitting shows a
+  "please call us" message and sends nothing. Field names are plain-English labels
+  ("Pickup address") because they appear as-is in the emails; the show/hide rules
+  (`data-show-when`) and the script use those same names.
 - Layout inspiration: driveavi.com (structure only; all copy is original).
 
 ## Git
@@ -38,9 +41,10 @@ Navy #142A50 · logo blue #3286C0 (large text/icons only) · light blue #51B4DB
 
 ## Open items
 
-- Phone and email in `settings.yml` are placeholders.
-- The request form has no destination yet. Ride requests include addresses and
-  appointment info (health information), so prefer Bambi's embeddable request
-  form (Andar dispatches in Bambi) or a HIPAA-covered form service.
+- The phone number in `settings.yml` is a placeholder.
+- Web3Forms key not set yet (Angel gets it at web3forms.com with his Gmail).
+- Ride requests include addresses and appointment info. Neither Web3Forms nor a
+  free Gmail account is HIPAA-covered; if Andar bills insurance/Medi-Cal, consider
+  Bambi's request form or a HIPAA-covered service instead.
 - Angel still needs to verify the service details the site describes.
 - Domain is at GoDaddy. Don't touch DNS or email records without asking.

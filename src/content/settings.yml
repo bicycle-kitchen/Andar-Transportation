@@ -1,13 +1,13 @@
 # Site-wide settings. Change these and every page updates.
 #
-# ⚠️ PLACEHOLDERS: phone and email below are NOT real yet.
-#    Replace them with Angel's real business phone and email before the site goes live.
+# ⚠️ PLACEHOLDER: the phone number below is NOT real yet.
+#    Replace it with Angel's real business phone before the site goes live.
 
 business_name: Andar Transportation
 
 phone: "(951) 000-0000"        # PLACEHOLDER – shown on the site
 phone_link: "+19510000000"     # PLACEHOLDER – same number, digits only, used for tap-to-call
-email: "rides@andartransportation.com"   # PLACEHOLDER – confirm the real address
+email: "andar.transportation@gmail.com"
 
 # Short line about when to reach out (shown near the phone number).
 availability_note: "Rides by request. Please send requests at least 24 hours ahead when you can."
@@ -22,7 +22,8 @@ service_area:
 
 region_name: "Southwest Riverside County"
 
-# Where the Request a Ride form sends requests.
-# ⚠️ Leave empty until a form service is chosen (for example Bambi's request form).
-#    While empty, the form shows a "please call us" message instead of sending, so no request is lost.
-request_form_action: ""
+# Ride request emails: the Request a Ride form emails each request to Angel through Web3Forms.
+# To switch it on, Angel enters andar.transportation@gmail.com at https://web3forms.com,
+# gets an "access key" by email, and pastes it between the quotes below.
+# While empty, the form shows a "please call us" message instead of sending, so no request is lost.
+web3forms_access_key: ""

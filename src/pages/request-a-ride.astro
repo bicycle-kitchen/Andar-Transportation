@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { settings } from '../lib/settings.js';
+
+const live = Boolean(settings.web3forms_access_key);
 ---
 <Base title="Request a Ride" description="Request a ride to a medical appointment, with or without a wheelchair. We'll contact you to confirm the pickup time and price.">
   <PageHero
@@ -15,18 +17,22 @@ import { settings } from '../lib/settings.js';
   <section class="section form-section">
     <div class="wrap layout">
       <!--
-        Where requests go is set by request_form_action in src/content/settings.yml.
+        Requests are emailed to Angel through Web3Forms (web3forms.com), which forwards them
+        and doesn't keep copies. The key is set by web3forms_access_key in src/content/settings.yml.
         While it's empty, submitting shows a "please call us" message instead (see the script below).
       -->
       <form
         class="ride-form card"
         name="ride-request"
         method="POST"
-        action={settings.request_form_action || undefined}
-        data-live={settings.request_form_action ? 'true' : 'false'}
+        action={live ? 'https://api.web3forms.com/submit' : undefined}
+        data-live={live ? 'true' : 'false'}
       >
-        <input type="hidden" name="form-name" value="ride-request" />
-        <p class="visually-hidden"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        {live && <input type="hidden" name="access_key" value={settings.web3forms_access_key} />}
+        <input type="hidden" name="subject" value="New ride request from the Andar website" />
+        <input type="hidden" name="from_name" value="Andar Transportation website" />
+        <input type="hidden" name="redirect" value="" />
+        <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <p class="req-note"><span aria-hidden="true">*</span> Required</p>
 
@@ -37,32 +43,32 @@ import { settings } from '../lib/settings.js';
           <div class="field">
             <span class="label" id="for-label">Who is this ride for? <span class="star" aria-hidden="true">*</span></span>
             <div class="options" role="radiogroup" aria-labelledby="for-label">
-              <label class="opt"><input type="radio" name="requesting_for" value="Myself" required checked /> Myself</label>
-              <label class="opt"><input type="radio" name="requesting_for" value="Family member or friend" /> A family member or friend</label>
-              <label class="opt"><input type="radio" name="requesting_for" value="Patient or client (facility / case manager)" /> A patient or client</label>
+              <label class="opt"><input type="radio" name="Ride is for" value="Myself" required checked /> Myself</label>
+              <label class="opt"><input type="radio" name="Ride is for" value="Family member or friend" /> A family member or friend</label>
+              <label class="opt"><input type="radio" name="Ride is for" value="Patient or client (facility / case manager)" /> A patient or client</label>
             </div>
           </div>
 
           <div class="row">
             <div class="field">
               <label for="name">Your name <span class="star" aria-hidden="true">*</span></label>
-              <input id="name" name="your_name" type="text" autocomplete="name" required />
+              <input id="name" name="Your name" type="text" autocomplete="name" required />
             </div>
-            <div class="field" data-show-when="requesting_for!=Myself">
+            <div class="field" data-show-when="Ride is for!=Myself">
               <label for="rider">Rider’s name</label>
-              <input id="rider" name="rider_name" type="text" />
+              <input id="rider" name="Rider name" type="text" />
             </div>
           </div>
 
-          <div class="field" data-show-when="requesting_for=Patient or client (facility / case manager)">
+          <div class="field" data-show-when="Ride is for=Patient or client (facility / case manager)">
             <label for="org">Facility or organization</label>
-            <input id="org" name="organization" type="text" autocomplete="organization" placeholder="e.g. clinic, care home, or hospital name" />
+            <input id="org" name="Facility or organization" type="text" autocomplete="organization" placeholder="e.g. clinic, care home, or hospital name" />
           </div>
 
           <div class="row">
             <div class="field">
               <label for="phone">Phone number <span class="star" aria-hidden="true">*</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+              <input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" required />
             </div>
             <div class="field">
               <label for="email">Email <span class="opt-text">(optional)</span></label>
@@ -73,9 +79,9 @@ import { settings } from '../lib/settings.js';
           <div class="field">
             <span class="label" id="contact-label">Best way to reach you</span>
             <div class="options inline" role="radiogroup" aria-labelledby="contact-label">
-              <label class="opt"><input type="radio" name="contact_method" value="Phone call" checked /> Phone call</label>
-              <label class="opt"><input type="radio" name="contact_method" value="Text message" /> Text</label>
-              <label class="opt"><input type="radio" name="contact_method" value="Email" /> Email</label>
+              <label class="opt"><input type="radio" name="Best way to reach" value="Phone call" checked /> Phone call</label>
+              <label class="opt"><input type="radio" name="Best way to reach" value="Text message" /> Text</label>
+              <label class="opt"><input type="radio" name="Best way to reach" value="Email" /> Email</label>
             </div>
           </div>
         </fieldset>
@@ -86,22 +92,22 @@ import { settings } from '../lib/settings.js';
 
           <div class="field">
             <label for="pickup">Pickup address <span class="star" aria-hidden="true">*</span></label>
-            <input id="pickup" name="pickup_address" type="text" autocomplete="street-address" required placeholder="Street, city" />
+            <input id="pickup" name="Pickup address" type="text" autocomplete="street-address" required placeholder="Street, city" />
           </div>
 
           <div class="field">
             <label for="dest">Appointment location <span class="star" aria-hidden="true">*</span></label>
-            <input id="dest" name="appointment_location" type="text" required placeholder="Facility name and address" />
+            <input id="dest" name="Appointment location" type="text" required placeholder="Facility name and address" />
           </div>
 
           <div class="row">
             <div class="field">
               <label for="date">Appointment date <span class="star" aria-hidden="true">*</span></label>
-              <input id="date" name="appointment_date" type="date" required />
+              <input id="date" name="Appointment date" type="date" required />
             </div>
             <div class="field">
               <label for="time">Appointment time <span class="star" aria-hidden="true">*</span></label>
-              <input id="time" name="appointment_time" type="time" required />
+              <input id="time" name="Appointment time" type="time" required />
               <small class="hint">The check-in time. We’ll plan the pickup around it.</small>
             </div>
           </div>
@@ -109,28 +115,28 @@ import { settings } from '../lib/settings.js';
           <div class="field">
             <span class="label" id="trip-label">One-way or round trip? <span class="star" aria-hidden="true">*</span></span>
             <div class="options inline" role="radiogroup" aria-labelledby="trip-label">
-              <label class="opt"><input type="radio" name="trip_type" value="One-way" required /> One-way</label>
-              <label class="opt"><input type="radio" name="trip_type" value="Round trip" /> Round trip</label>
+              <label class="opt"><input type="radio" name="Trip type" value="One-way" required /> One-way</label>
+              <label class="opt"><input type="radio" name="Trip type" value="Round trip" /> Round trip</label>
             </div>
           </div>
 
-          <div class="field" data-show-when="trip_type=Round trip">
+          <div class="field" data-show-when="Trip type=Round trip">
             <label for="return">Return pickup time <span class="opt-text">(if you know it)</span></label>
-            <input id="return" name="return_time" type="time" />
-            <label class="opt check"><input type="checkbox" name="return_call_when_ready" value="Yes" /> Not sure yet. I’ll call when the appointment ends.</label>
+            <input id="return" name="Return pickup time" type="time" />
+            <label class="opt check"><input type="checkbox" name="Will call when ready" value="Yes" /> Not sure yet. I’ll call when the appointment ends.</label>
           </div>
 
           <div class="field">
             <span class="label" id="recur-label">Is this a recurring ride?</span>
             <div class="options inline" role="radiogroup" aria-labelledby="recur-label">
-              <label class="opt"><input type="radio" name="recurring" value="One-time" checked /> One-time</label>
-              <label class="opt"><input type="radio" name="recurring" value="Recurring" /> Recurring (e.g. dialysis, therapy)</label>
+              <label class="opt"><input type="radio" name="One-time or recurring" value="One-time" checked /> One-time</label>
+              <label class="opt"><input type="radio" name="One-time or recurring" value="Recurring" /> Recurring (e.g. dialysis, therapy)</label>
             </div>
           </div>
 
-          <div class="field" data-show-when="recurring=Recurring">
+          <div class="field" data-show-when="One-time or recurring=Recurring">
             <label for="schedule">Schedule</label>
-            <input id="schedule" name="recurring_schedule" type="text" placeholder="e.g. Mon, Wed, Fri at 7:00 am" />
+            <input id="schedule" name="Recurring schedule" type="text" placeholder="e.g. Mon, Wed, Fri at 7:00 am" />
           </div>
         </fieldset>
 
@@ -141,34 +147,34 @@ import { settings } from '../lib/settings.js';
           <div class="field">
             <span class="label" id="wc-label">Will the rider be in a wheelchair? <span class="star" aria-hidden="true">*</span></span>
             <div class="options" role="radiogroup" aria-labelledby="wc-label">
-              <label class="opt"><input type="radio" name="wheelchair" value="Yes - manual wheelchair" required /> Yes, a manual wheelchair</label>
-              <label class="opt"><input type="radio" name="wheelchair" value="Yes - power wheelchair" /> Yes, a power wheelchair</label>
-              <label class="opt"><input type="radio" name="wheelchair" value="No wheelchair" /> No, the rider will walk to the vehicle</label>
+              <label class="opt"><input type="radio" name="Wheelchair" value="Yes - manual wheelchair" required /> Yes, a manual wheelchair</label>
+              <label class="opt"><input type="radio" name="Wheelchair" value="Yes - power wheelchair" /> Yes, a power wheelchair</label>
+              <label class="opt"><input type="radio" name="Wheelchair" value="No wheelchair" /> No, the rider will walk to the vehicle</label>
             </div>
           </div>
 
-          <div class="field" data-show-when="wheelchair=No wheelchair">
+          <div class="field" data-show-when="Wheelchair=No wheelchair">
             <span class="label" id="walk-label">How much help will the rider need?</span>
             <div class="options" role="radiogroup" aria-labelledby="walk-label">
-              <label class="opt"><input type="radio" name="walking_help" value="No help needed" /> No help needed</label>
-              <label class="opt"><input type="radio" name="walking_help" value="Uses a cane or walker" /> Uses a cane or walker</label>
-              <label class="opt"><input type="radio" name="walking_help" value="Needs an arm to lean on" /> Needs an arm to lean on</label>
+              <label class="opt"><input type="radio" name="Walking help" value="No help needed" /> No help needed</label>
+              <label class="opt"><input type="radio" name="Walking help" value="Uses a cane or walker" /> Uses a cane or walker</label>
+              <label class="opt"><input type="radio" name="Walking help" value="Needs an arm to lean on" /> Needs an arm to lean on</label>
             </div>
           </div>
 
-          <div class="field" data-show-when="wheelchair!=No wheelchair">
+          <div class="field" data-show-when="Wheelchair!=No wheelchair">
             <span class="label" id="wide-label">Is the wheelchair extra-wide (bariatric)?</span>
             <div class="options inline" role="radiogroup" aria-labelledby="wide-label">
-              <label class="opt"><input type="radio" name="extra_wide" value="No" /> No</label>
-              <label class="opt"><input type="radio" name="extra_wide" value="Yes" /> Yes</label>
-              <label class="opt"><input type="radio" name="extra_wide" value="Not sure" /> Not sure</label>
+              <label class="opt"><input type="radio" name="Extra-wide wheelchair" value="No" /> No</label>
+              <label class="opt"><input type="radio" name="Extra-wide wheelchair" value="Yes" /> Yes</label>
+              <label class="opt"><input type="radio" name="Extra-wide wheelchair" value="Not sure" /> Not sure</label>
             </div>
           </div>
 
           <div class="row">
             <div class="field">
               <label for="stairs">Steps at pickup or drop-off?</label>
-              <select id="stairs" name="steps_or_stairs">
+              <select id="stairs" name="Steps at pickup or drop-off">
                 <option value="">Choose one</option>
                 <option>No steps</option>
                 <option>A few steps</option>
@@ -177,25 +183,25 @@ import { settings } from '../lib/settings.js';
               </select>
             </div>
             <div class="field">
-              <label for="companions">People riding along</label>
-              <select id="companions" name="companions">
-                <option value="0">None, just the rider</option>
-                <option value="1">1 companion</option>
-                <option value="2">2 companions</option>
+              <label for="companions">Companion riding along?</label>
+              <select id="companions" name="Companion riding along">
+                <option value="No">No, just the rider</option>
+                <option value="Yes, 1 companion">Yes, 1 companion</option>
               </select>
+              <small class="hint">One companion, such as a family member or caregiver, can ride along.</small>
             </div>
           </div>
 
           <div class="field">
             <label for="notes">Anything else we should know? <span class="opt-text">(optional)</span></label>
-            <textarea id="notes" name="notes" rows="4" placeholder="Gate code, which entrance to use, building or suite number…"></textarea>
+            <textarea id="notes" name="Notes" rows="4" placeholder="Gate code, which entrance to use, building or suite number…"></textarea>
             <small class="hint">Please don’t include medical details like diagnoses or medications. We only need what’s required to plan the ride.</small>
           </div>
         </fieldset>
 
         <div class="field agree">
           <label class="opt check">
-            <input type="checkbox" name="understands_request" value="Yes" required />
+            <input type="checkbox" name="Understands this is a request" value="Yes" required />
             <span>I understand this is a <strong>request</strong>, not a confirmed ride. Andar will contact me to confirm the pickup time and price. <span class="star" aria-hidden="true">*</span></span>
           </label>
         </div>
@@ -314,8 +320,13 @@ import { settings } from '../lib/settings.js';
   // Without JavaScript every question simply stays visible.
   const form = document.querySelector<HTMLFormElement>('.ride-form');
 
-  // Until a form service is connected (request_form_action in settings.yml), don't send anything:
+  // Until the Web3Forms key is set (web3forms_access_key in settings.yml), don't send anything:
   // show the "please call us" message so no request is silently lost.
+  if (form && form.dataset.live === 'true') {
+    // After sending, Web3Forms returns the visitor to our thank-you page (it needs a full address).
+    const redirect = form.querySelector<HTMLInputElement>('input[name="redirect"]');
+    if (redirect) redirect.value = `${location.origin}/request-received`;
+  }
   if (form && form.dataset.live !== 'true') {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -351,7 +362,7 @@ import { settings } from '../lib/settings.js';
 
     // Return time is optional, but tie it to the "I'll call" box so we don't get both.
     const ret = form.querySelector<HTMLInputElement>('#return');
-    const callBox = form.querySelector<HTMLInputElement>('input[name="return_call_when_ready"]');
+    const callBox = form.querySelector<HTMLInputElement>('input[name="Will call when ready"]');
     callBox?.addEventListener('change', () => { if (ret) { ret.disabled = callBox.checked; if (callBox.checked) ret.value = ''; } });
   }
 </script>
