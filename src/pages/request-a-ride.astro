@@ -6,7 +6,7 @@ import { settings } from '../lib/settings.js';
 
 const live = Boolean(settings.web3forms_access_key);
 ---
-<Base title="Request a Ride" description="Request a ride to a medical appointment, with or without a wheelchair. We'll contact you to confirm the pickup time and price.">
+<Base title="Request a Ride" description="Request a ride to a medical appointment or personal trip, with or without a wheelchair. We'll contact you to confirm the pickup time and price.">
   <PageHero
     crumb="Request a Ride"
     eyebrow="Request a ride"
@@ -91,24 +91,32 @@ const live = Boolean(settings.web3forms_access_key);
           <legend><span class="num">2</span> The trip</legend>
 
           <div class="field">
+            <span class="label" id="purpose-label">What’s this trip for? <span class="star" aria-hidden="true">*</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="purpose-label">
+              <label class="opt"><input type="radio" name="Trip purpose" value="Medical appointment" required /> A medical appointment</label>
+              <label class="opt"><input type="radio" name="Trip purpose" value="Personal trip" /> A personal trip (shopping, an event, the airport, or other)</label>
+            </div>
+          </div>
+
+          <div class="field">
             <label for="pickup">Pickup address <span class="star" aria-hidden="true">*</span></label>
             <input id="pickup" name="Pickup address" type="text" autocomplete="street-address" required placeholder="Street, city" />
           </div>
 
           <div class="field">
-            <label for="dest">Appointment location <span class="star" aria-hidden="true">*</span></label>
-            <input id="dest" name="Appointment location" type="text" required placeholder="Facility name and address" />
+            <label for="dest">Where are you going? <span class="star" aria-hidden="true">*</span></label>
+            <input id="dest" name="Destination" type="text" required placeholder="Place name and address (clinic, store, venue, airport…)" />
           </div>
 
           <div class="row">
             <div class="field">
-              <label for="date">Appointment date <span class="star" aria-hidden="true">*</span></label>
-              <input id="date" name="Appointment date" type="date" required />
+              <label for="date">Date <span class="star" aria-hidden="true">*</span></label>
+              <input id="date" name="Date" type="date" required />
             </div>
             <div class="field">
-              <label for="time">Appointment time <span class="star" aria-hidden="true">*</span></label>
-              <input id="time" name="Appointment time" type="time" required />
-              <small class="hint">The check-in time. We’ll plan the pickup around it.</small>
+              <label for="time">Time you need to arrive <span class="star" aria-hidden="true">*</span></label>
+              <input id="time" name="Arrival time" type="time" required />
+              <small class="hint">For appointments, use the check-in time. For flights, add your flight time in the notes.</small>
             </div>
           </div>
 
@@ -123,7 +131,7 @@ const live = Boolean(settings.web3forms_access_key);
           <div class="field" data-show-when="Trip type=Round trip">
             <label for="return">Return pickup time <span class="opt-text">(if you know it)</span></label>
             <input id="return" name="Return pickup time" type="time" />
-            <label class="opt check"><input type="checkbox" name="Will call when ready" value="Yes" /> Not sure yet. I’ll call when the appointment ends.</label>
+            <label class="opt check"><input type="checkbox" name="Will call when ready" value="Yes" /> Not sure yet. I’ll call when I’m ready.</label>
           </div>
 
           <div class="field">
@@ -194,7 +202,7 @@ const live = Boolean(settings.web3forms_access_key);
 
           <div class="field">
             <label for="notes">Anything else we should know? <span class="opt-text">(optional)</span></label>
-            <textarea id="notes" name="Notes" rows="4" placeholder="Gate code, which entrance to use, building or suite number…"></textarea>
+            <textarea id="notes" name="Notes" rows="4" placeholder="Gate code, which entrance to use, suite number, flight time, luggage…"></textarea>
             <small class="hint">Please don’t include medical details like diagnoses or medications. We only need what’s required to plan the ride.</small>
           </div>
         </fieldset>
@@ -353,7 +361,7 @@ const live = Boolean(settings.web3forms_access_key);
     form.addEventListener('change', update);
     update();
 
-    // Appointment date can't be in the past.
+    // The trip date can't be in the past.
     const date = form.querySelector<HTMLInputElement>('#date');
     if (date) {
       const t = new Date();

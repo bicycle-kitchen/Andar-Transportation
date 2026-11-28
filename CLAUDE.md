@@ -7,6 +7,8 @@ Wildomar, and Lake Elsinore (Southwest Riverside County).
 - **Wheelchair-accessible rides are the specialty**, but Andar also gives rides to
   people who don't use a wheelchair (walkers, canes, no aid). Never describe the
   service as wheelchair-only. No stretcher or emergency service.
+- Medical rides (NEMT) are the focus, but Andar also gives **personal rides**:
+  shopping and errands, special events, airports, other outings.
 - The call to action is **"Request a Ride"**, never "Book a Ride": every request
   is confirmed by Angel before it's booked.
 - No careers page.
@@ -24,7 +26,7 @@ Wildomar, and Lake Elsinore (Southwest Riverside County).
   (andar.transportation@gmail.com) through Web3Forms. The key is
   `web3forms_access_key` in `settings.yml`; while it's empty, submitting shows a
   "please call us" message and sends nothing. Field names are plain-English labels
-  ("Pickup address") because they appear as-is in the emails; the show/hide rules
+  ("Pickup address", "Destination", "Trip purpose") because they appear as-is in the emails; the show/hide rules
   (`data-show-when`) and the script use those same names.
 - Layout inspiration: driveavi.com (structure only; all copy is original).
 

@@ -12,12 +12,12 @@ const included = [
   { icon: 'heart', title: 'Room for a companion', text: 'One family member or caregiver can ride along. Just let us know when you request the ride.' },
 ];
 ---
-<Base title="Our Rides" description={`Wheelchair-accessible and standard rides to medical appointments in ${settings.service_area.join(', ')}.`}>
+<Base title="Our Rides" description={`Wheelchair-accessible and standard rides to medical appointments, shopping, special events, and airports in ${settings.service_area.join(', ')}.`}>
   <PageHero
     crumb="Our Rides"
     eyebrow="Our rides"
-    title='Medical rides, <span class="accent">with or without a wheelchair</span>'
-    lead="Wheelchair-accessible transportation is our specialty, and we’re glad to give rides to people who don’t use a wheelchair too."
+    title='Rides, <span class="accent">with or without a wheelchair</span>'
+    lead="Wheelchair-accessible transportation is our specialty, and we’re glad to give rides to people who don’t use a wheelchair too. We take you to medical appointments and personal trips alike."
   >
     <div class="btn-row">
       <a class="btn btn--primary" href="/request-a-ride">Request a Ride</a>
@@ -51,6 +51,22 @@ const included = [
     </div>
   </section>
 
+  <section class="section section--soft" id="personal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Personal trips</span>
+        <h2>Not just medical appointments</h2>
+        <p class="lead">Life happens outside the doctor’s office too. We also give personal rides, with the same care and wheelchair access.</p>
+      </div>
+      <div class="grid grid--4">
+        <div class="card"><div class="icon"><Icon name="bag" /></div><h3>Shopping &amp; errands</h3><p>Groceries, the pharmacy, the bank, or the hair salon.</p></div>
+        <div class="card"><div class="icon"><Icon name="star" /></div><h3>Special events</h3><p>Family celebrations, weddings, church, concerts, and more.</p></div>
+        <div class="card"><div class="icon"><Icon name="plane" /></div><h3>Airport trips</h3><p>Rides to and from the airport. Tell us your flight time when you request.</p></div>
+        <div class="card"><div class="icon"><Icon name="map" /></div><h3>Other outings</h3><p>Have somewhere else to be? Ask us. We’re happy to help.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--tint">
     <div class="wrap">
       <div class="section-head">
@@ -76,9 +92,9 @@ const included = [
         <h2>Is Andar the right ride for you?</h2>
         <p>We’re a good fit if the rider:</p>
         <ul class="checklist">
-          <li>Needs a ride to or from a non-emergency medical visit</li>
+          <li>Needs a ride to a medical visit, or a personal trip like shopping, an event, or the airport</li>
           <li>Is medically stable for travel and doesn’t need a stretcher or medical care on the way</li>
-          <li>Is picked up or dropped off in our <a href="/service-area">service area</a> (or you’ve checked with us first)</li>
+          <li>Is picked up or dropped off in our <a href="/service-area">service area</a> (or you’ve checked with us first; airport trips usually go farther)</li>
         </ul>
       </div>
       <div class="card">
@@ -102,7 +118,7 @@ const included = [
       <div class="grid grid--3">
         <div class="card"><h3>Mobility needs</h3><p>Whether the rider uses a wheelchair (manual, power, or extra-wide), a walker, or a cane, or needs no help at all.</p></div>
         <div class="card"><h3>Pickup details</h3><p>Steps, ramps, gate codes, or which entrance to use at a home or facility.</p></div>
-        <div class="card"><h3>Appointment timing</h3><p>The check-in time, and for round trips, when you expect the visit to end.</p></div>
+        <div class="card"><h3>Timing</h3><p>When you need to arrive (an appointment’s check-in time or a flight time), and for round trips, when you’ll be ready to come home.</p></div>
       </div>
     </div>
   </section>

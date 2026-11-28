@@ -17,6 +17,13 @@ const trips = [
   { icon: 'calendar', title: 'Regular weekly visits' },
 ];
 
+const personal = [
+  { icon: 'bag', title: 'Shopping & errands' },
+  { icon: 'star', title: 'Special events' },
+  { icon: 'plane', title: 'Airport trips' },
+  { icon: 'map', title: 'Other outings' },
+];
+
 const why = [
   { icon: 'shield', title: 'Veteran-owned', text: 'Founded and run by Angel, a U.S. military veteran.' },
   { icon: 'heart', title: 'Patient and caring', text: 'Respectful help from the door to the vehicle and back. We never rush.' },
@@ -28,9 +35,9 @@ const why = [
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <span class="eyebrow">Non-emergency medical transportation</span>
-        <h1>Rides to medical appointments in <span class="accent">{settings.region_name}</span></h1>
-        <p class="lead">Safe, caring rides to your appointments, with or without a wheelchair.</p>
+        <span class="eyebrow">Non-emergency transportation</span>
+        <h1>Getting you there, safely, in <span class="accent">{settings.region_name}</span></h1>
+        <p class="lead">Caring rides to your appointments, and to the store, special events, or the airport. With or without a wheelchair.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/request-a-ride">Request a Ride <Icon name="arrow" /></a>
           <a class="btn btn--outline" href={`tel:${settings.phone_link}`}><Icon name="phone" /> Call {settings.phone}</a>
@@ -79,13 +86,21 @@ const why = [
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow">Where we take you</span>
-        <h2>Rides for every kind of medical visit</h2>
+        <h2>Medical visits and personal trips</h2>
       </div>
+      <h3 class="group">Medical visits</h3>
       <ul class="tiles">
         {trips.map((t) => (
           <li><span class="icon"><Icon name={t.icon} /></span>{t.title}</li>
         ))}
       </ul>
+      <h3 class="group">Personal trips</h3>
+      <ul class="tiles tiles--4">
+        {personal.map((t) => (
+          <li><span class="icon"><Icon name={t.icon} /></span>{t.title}</li>
+        ))}
+      </ul>
+      <p class="center group-note">Personal trips get the same care, and the same wheelchair access, as every Andar ride.</p>
     </div>
   </section>
 
@@ -199,6 +214,12 @@ const why = [
     padding: 1.1rem 1.3rem; font-weight: 700; font-size: 1.1rem; color: var(--navy);
   }
   .tiles .icon { margin: 0; flex-shrink: 0; }
+  .group { font-size: 1.3rem; margin: 2rem 0 1rem; }
+  .tiles--4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1100px) { .tiles--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tiles--4 { grid-template-columns: 1fr; } }
+  .group:first-of-type { margin-top: 0; }
+  .group-note { margin: 1.8rem 0 0; font-size: 1.1rem; }
 
   .center-row { justify-content: center; margin-top: 2.5rem; }
 

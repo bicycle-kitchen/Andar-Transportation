@@ -5,11 +5,11 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { settings } from '../lib/settings.js';
 ---
-<Base title="Service Area" description={`Andar Transportation provides medical rides in ${settings.service_area.join(', ')}.`}>
+<Base title="Service Area" description={`Andar Transportation provides rides in ${settings.service_area.join(', ')}.`}>
   <PageHero
     crumb="Service Area"
     eyebrow="Where we go"
-    title={`Medical rides across <span class="accent">${settings.region_name}</span>`}
+    title={`Rides across <span class="accent">${settings.region_name}</span>`}
     lead={`Our regular service area covers ${settings.service_area.length} cities. Rides can start or end anywhere within them.`}
   />
 
@@ -25,13 +25,13 @@ import { settings } from '../lib/settings.js';
     <div class="wrap grid grid--2">
       <div class="card">
         <div class="icon"><Icon name="hospital" /></div>
-        <h3>Appointments just outside the area</h3>
-        <p>Many people have specialists or hospitals in nearby cities. If your pickup is in our area but the appointment is a bit farther away, ask us. We’ll let you know if we can make the trip and what it costs.</p>
+        <h3>Trips just outside the area</h3>
+        <p>Specialists, hospitals, airports, and events are often in nearby cities. If your pickup is in our area but your destination is farther away, ask us. We’ll let you know if we can make the trip and what it costs.</p>
       </div>
       <div class="card">
         <div class="icon"><Icon name="phone" /></div>
         <h3>Not sure if we cover you?</h3>
-        <p>Send a request with the pickup and appointment addresses, or give us a call at <a href={`tel:${settings.phone_link}`}>{settings.phone}</a>. We’ll tell you right away.</p>
+        <p>Send a request with the pickup and destination addresses, or give us a call at <a href={`tel:${settings.phone_link}`}>{settings.phone}</a>. We’ll tell you right away.</p>
       </div>
     </div>
   </section>

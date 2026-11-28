@@ -12,7 +12,7 @@ import { settings } from '../lib/settings.js';
 interface Props { title?: string; description?: string }
 const {
   title,
-  description = `Veteran-owned medical transportation, with wheelchair-accessible rides, for appointments in ${settings.service_area.join(', ')}.`,
+  description = `Veteran-owned, wheelchair-accessible rides to medical appointments, shopping, special events, and airports in ${settings.service_area.join(', ')}.`,
 } = Astro.props;
 const fullTitle = title ? `${title} | ${settings.business_name}` : `${settings.business_name} | Wheelchair-Accessible Medical Transportation`;
 ---
