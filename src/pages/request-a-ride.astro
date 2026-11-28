@@ -1,0 +1,357 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { settings } from '../lib/settings.js';
+---
+<Base title="Request a Ride" description="Request a ride to a medical appointment, with or without a wheelchair. We'll contact you to confirm the pickup time and price.">
+  <PageHero
+    crumb="Request a Ride"
+    eyebrow="Request a ride"
+    title='Tell us about your <span class="accent">trip</span>'
+    lead="Fill out this short form (about 3 minutes). We’ll check our schedule and contact you to confirm the pickup time and price. Your ride isn’t booked until we confirm."
+  />
+
+  <section class="section form-section">
+    <div class="wrap layout">
+      <!--
+        Where requests go is set by request_form_action in src/content/settings.yml.
+        While it's empty, submitting shows a "please call us" message instead (see the script below).
+      -->
+      <form
+        class="ride-form card"
+        name="ride-request"
+        method="POST"
+        action={settings.request_form_action || undefined}
+        data-live={settings.request_form_action ? 'true' : 'false'}
+      >
+        <input type="hidden" name="form-name" value="ride-request" />
+        <p class="visually-hidden"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+        <p class="req-note"><span aria-hidden="true">*</span> Required</p>
+
+        <!-- 1. Contact -->
+        <fieldset>
+          <legend><span class="num">1</span> Your contact info</legend>
+
+          <div class="field">
+            <span class="label" id="for-label">Who is this ride for? <span class="star" aria-hidden="true">*</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="for-label">
+              <label class="opt"><input type="radio" name="requesting_for" value="Myself" required checked /> Myself</label>
+              <label class="opt"><input type="radio" name="requesting_for" value="Family member or friend" /> A family member or friend</label>
+              <label class="opt"><input type="radio" name="requesting_for" value="Patient or client (facility / case manager)" /> A patient or client</label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="name">Your name <span class="star" aria-hidden="true">*</span></label>
+              <input id="name" name="your_name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field" data-show-when="requesting_for!=Myself">
+              <label for="rider">Rider’s name</label>
+              <input id="rider" name="rider_name" type="text" />
+            </div>
+          </div>
+
+          <div class="field" data-show-when="requesting_for=Patient or client (facility / case manager)">
+            <label for="org">Facility or organization</label>
+            <input id="org" name="organization" type="text" autocomplete="organization" placeholder="e.g. clinic, care home, or hospital name" />
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="phone">Phone number <span class="star" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+            </div>
+            <div class="field">
+              <label for="email">Email <span class="opt-text">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="contact-label">Best way to reach you</span>
+            <div class="options inline" role="radiogroup" aria-labelledby="contact-label">
+              <label class="opt"><input type="radio" name="contact_method" value="Phone call" checked /> Phone call</label>
+              <label class="opt"><input type="radio" name="contact_method" value="Text message" /> Text</label>
+              <label class="opt"><input type="radio" name="contact_method" value="Email" /> Email</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- 2. Trip -->
+        <fieldset>
+          <legend><span class="num">2</span> The trip</legend>
+
+          <div class="field">
+            <label for="pickup">Pickup address <span class="star" aria-hidden="true">*</span></label>
+            <input id="pickup" name="pickup_address" type="text" autocomplete="street-address" required placeholder="Street, city" />
+          </div>
+
+          <div class="field">
+            <label for="dest">Appointment location <span class="star" aria-hidden="true">*</span></label>
+            <input id="dest" name="appointment_location" type="text" required placeholder="Facility name and address" />
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="date">Appointment date <span class="star" aria-hidden="true">*</span></label>
+              <input id="date" name="appointment_date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="time">Appointment time <span class="star" aria-hidden="true">*</span></label>
+              <input id="time" name="appointment_time" type="time" required />
+              <small class="hint">The check-in time. We’ll plan the pickup around it.</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" id="trip-label">One-way or round trip? <span class="star" aria-hidden="true">*</span></span>
+            <div class="options inline" role="radiogroup" aria-labelledby="trip-label">
+              <label class="opt"><input type="radio" name="trip_type" value="One-way" required /> One-way</label>
+              <label class="opt"><input type="radio" name="trip_type" value="Round trip" /> Round trip</label>
+            </div>
+          </div>
+
+          <div class="field" data-show-when="trip_type=Round trip">
+            <label for="return">Return pickup time <span class="opt-text">(if you know it)</span></label>
+            <input id="return" name="return_time" type="time" />
+            <label class="opt check"><input type="checkbox" name="return_call_when_ready" value="Yes" /> Not sure yet. I’ll call when the appointment ends.</label>
+          </div>
+
+          <div class="field">
+            <span class="label" id="recur-label">Is this a recurring ride?</span>
+            <div class="options inline" role="radiogroup" aria-labelledby="recur-label">
+              <label class="opt"><input type="radio" name="recurring" value="One-time" checked /> One-time</label>
+              <label class="opt"><input type="radio" name="recurring" value="Recurring" /> Recurring (e.g. dialysis, therapy)</label>
+            </div>
+          </div>
+
+          <div class="field" data-show-when="recurring=Recurring">
+            <label for="schedule">Schedule</label>
+            <input id="schedule" name="recurring_schedule" type="text" placeholder="e.g. Mon, Wed, Fri at 7:00 am" />
+          </div>
+        </fieldset>
+
+        <!-- 3. Mobility and assistance -->
+        <fieldset>
+          <legend><span class="num">3</span> Mobility &amp; assistance</legend>
+
+          <div class="field">
+            <span class="label" id="wc-label">Will the rider be in a wheelchair? <span class="star" aria-hidden="true">*</span></span>
+            <div class="options" role="radiogroup" aria-labelledby="wc-label">
+              <label class="opt"><input type="radio" name="wheelchair" value="Yes - manual wheelchair" required /> Yes, a manual wheelchair</label>
+              <label class="opt"><input type="radio" name="wheelchair" value="Yes - power wheelchair" /> Yes, a power wheelchair</label>
+              <label class="opt"><input type="radio" name="wheelchair" value="No wheelchair" /> No, the rider will walk to the vehicle</label>
+            </div>
+          </div>
+
+          <div class="field" data-show-when="wheelchair=No wheelchair">
+            <span class="label" id="walk-label">How much help will the rider need?</span>
+            <div class="options" role="radiogroup" aria-labelledby="walk-label">
+              <label class="opt"><input type="radio" name="walking_help" value="No help needed" /> No help needed</label>
+              <label class="opt"><input type="radio" name="walking_help" value="Uses a cane or walker" /> Uses a cane or walker</label>
+              <label class="opt"><input type="radio" name="walking_help" value="Needs an arm to lean on" /> Needs an arm to lean on</label>
+            </div>
+          </div>
+
+          <div class="field" data-show-when="wheelchair!=No wheelchair">
+            <span class="label" id="wide-label">Is the wheelchair extra-wide (bariatric)?</span>
+            <div class="options inline" role="radiogroup" aria-labelledby="wide-label">
+              <label class="opt"><input type="radio" name="extra_wide" value="No" /> No</label>
+              <label class="opt"><input type="radio" name="extra_wide" value="Yes" /> Yes</label>
+              <label class="opt"><input type="radio" name="extra_wide" value="Not sure" /> Not sure</label>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="stairs">Steps at pickup or drop-off?</label>
+              <select id="stairs" name="steps_or_stairs">
+                <option value="">Choose one</option>
+                <option>No steps</option>
+                <option>A few steps</option>
+                <option>A flight of stairs</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="companions">People riding along</label>
+              <select id="companions" name="companions">
+                <option value="0">None, just the rider</option>
+                <option value="1">1 companion</option>
+                <option value="2">2 companions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything else we should know? <span class="opt-text">(optional)</span></label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Gate code, which entrance to use, building or suite number…"></textarea>
+            <small class="hint">Please don’t include medical details like diagnoses or medications. We only need what’s required to plan the ride.</small>
+          </div>
+        </fieldset>
+
+        <div class="field agree">
+          <label class="opt check">
+            <input type="checkbox" name="understands_request" value="Yes" required />
+            <span>I understand this is a <strong>request</strong>, not a confirmed ride. Andar will contact me to confirm the pickup time and price. <span class="star" aria-hidden="true">*</span></span>
+          </label>
+        </div>
+
+        <button class="btn btn--primary submit" type="submit">Send ride request <Icon name="send" /></button>
+
+        <div class="not-live notice" role="alert" hidden>
+          <strong>Online requests aren’t switched on yet.</strong> Please call us at
+          <a href={`tel:${settings.phone_link}`}>{settings.phone}</a> to request this ride. Sorry for the trouble!
+        </div>
+      </form>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2 class="h3">What happens next</h2>
+          <ol class="next">
+            <li><strong>We review your request</strong> and check the schedule.</li>
+            <li><strong>We contact you</strong> to confirm the pickup time and price.</li>
+            <li><strong>You’re booked</strong> once we confirm.</li>
+          </ol>
+          <a href="/how-it-works">More about how it works</a>
+        </div>
+        <div class="card">
+          <h2 class="h3">Rather call?</h2>
+          <p>We can take your request over the phone. For same-day rides, calling is best.</p>
+          <a class="btn btn--outline" href={`tel:${settings.phone_link}`}><Icon name="phone" /> {settings.phone}</a>
+        </div>
+        <div class="card emergency">
+          <h2 class="h3">Medical emergency?</h2>
+          <p>Andar is not an ambulance service. <strong>Call 911</strong> for emergencies.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .form-section { padding-top: 1rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; align-items: start; }
+  .ride-form { padding: clamp(1.4rem, 4vw, 2.5rem); }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 2.2rem; }
+  legend {
+    display: flex; align-items: center; gap: 0.7rem;
+    font-size: 1.3rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 1.2rem; padding: 0;
+  }
+  .num {
+    display: inline-grid; place-items: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--tint); color: var(--blue); font-size: 1rem;
+  }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+  .field { margin-bottom: 1.2rem; }
+  .field[hidden], .notice[hidden] { display: none; }
+  label, .label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+  .star { color: var(--blue); }
+  .opt-text { font-weight: 500; color: var(--ink); }
+  .req-note { font-size: 1rem; margin-bottom: 1.5rem; }
+  .req-note span { color: var(--blue); font-weight: 700; }
+
+  input[type='text'], input[type='tel'], input[type='email'], input[type='date'], input[type='time'], select, textarea {
+    width: 100%; min-height: 50px;
+    padding: 0.7rem 0.9rem;
+    font: inherit; color: var(--navy);
+    background: var(--white);
+    border: 1.5px solid #b9cfe2; border-radius: 12px;
+  }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(29, 106, 165, 0.35); outline-offset: 0; border-color: var(--blue); }
+  input:user-invalid, select:user-invalid, textarea:user-invalid { border-color: #b3261e; }
+  ::placeholder { color: #6b7a90; }
+  .hint { display: block; margin-top: 0.35rem; font-size: 0.97rem; }
+
+  .options { display: grid; gap: 0.5rem; }
+  .options.inline { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .opt {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-weight: 600; color: var(--navy);
+    min-height: 48px; margin: 0;
+    padding: 0.55rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--white); cursor: pointer;
+  }
+  .opt:has(input:checked) { border-color: var(--blue); background: var(--tint-2); }
+  .opt input { width: 20px; height: 20px; accent-color: var(--blue); flex-shrink: 0; margin: 0; }
+  .check { margin-top: 0.6rem; border: 0; padding: 0.3rem 0; background: none; align-items: flex-start; font-weight: 500; }
+  .check:has(input:checked) { background: none; }
+  .check input { margin-top: 0.2rem; }
+  .agree .check { font-weight: 500; color: var(--ink); }
+
+  .notice { margin: -0.4rem 0 1.2rem; }
+  .not-live { margin: 1.2rem 0 0; }
+  .submit { width: 100%; min-height: 56px; font-size: 1.1rem; margin-top: 0.5rem; }
+  .submit :global(svg) { width: 20px; height: 20px; }
+
+  .sidebar { display: grid; gap: 1.2rem; position: sticky; top: 104px; }
+  .sidebar .card { padding: 1.5rem; }
+  .h3 { font-size: 1.2rem; margin-bottom: 0.7rem; }
+  .next { padding-left: 1.2rem; margin: 0 0 1rem; }
+  .next li { margin-bottom: 0.5rem; }
+  .sidebar .btn :global(svg) { width: 18px; height: 18px; }
+  .emergency { border-color: #f1c9c5; background: #fff7f6; }
+  .emergency .h3 { color: #8c1d18; }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+  }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  // Show follow-up questions only when they apply (e.g. return time only for round trips).
+  // Without JavaScript every question simply stays visible.
+  const form = document.querySelector<HTMLFormElement>('.ride-form');
+
+  // Until a form service is connected (request_form_action in settings.yml), don't send anything:
+  // show the "please call us" message so no request is silently lost.
+  if (form && form.dataset.live !== 'true') {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = form.querySelector<HTMLElement>('.not-live');
+      if (msg) { msg.hidden = false; msg.scrollIntoView({ block: 'center' }); }
+    });
+  }
+  if (form) {
+    const conditional = form.querySelectorAll<HTMLElement>('[data-show-when]');
+    const valueOf = (name: string) =>
+      (form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value) ?? '';
+
+    const update = () => {
+      conditional.forEach((el) => {
+        const rule = el.dataset.showWhen!;
+        const neg = rule.includes('!=');
+        const [name, value] = rule.split(neg ? '!=' : '=');
+        const current = valueOf(name);
+        // "!=" rules stay hidden until a choice is made, unless it's the always-shown default
+        const show = neg ? current !== '' && current !== value : current === value;
+        el.hidden = !show;
+      });
+    };
+    form.addEventListener('change', update);
+    update();
+
+    // Appointment date can't be in the past.
+    const date = form.querySelector<HTMLInputElement>('#date');
+    if (date) {
+      const t = new Date();
+      date.min = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    // Return time is optional, but tie it to the "I'll call" box so we don't get both.
+    const ret = form.querySelector<HTMLInputElement>('#return');
+    const callBox = form.querySelector<HTMLInputElement>('input[name="return_call_when_ready"]');
+    callBox?.addEventListener('change', () => { if (ret) { ret.disabled = callBox.checked; if (callBox.checked) ret.value = ''; } });
+  }
+</script>

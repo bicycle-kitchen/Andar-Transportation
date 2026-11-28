@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { settings } from '../lib/settings.js';
+
+const included = [
+  { icon: 'users', title: 'Help at pickup and drop-off', text: 'We help the rider from the door to the vehicle, and from the vehicle to the check-in area.' },
+  { icon: 'repeat', title: 'One-way or round trip', text: 'Need a ride home too? Add a return trip when you request the ride.' },
+  { icon: 'calendar', title: 'Recurring rides', text: 'Regular appointments like dialysis or therapy can be set up on a repeating schedule.' },
+  { icon: 'heart', title: 'Room for a companion', text: 'A family member or caregiver can usually ride along. Just let us know.' },
+];
+---
+<Base title="Our Rides" description={`Wheelchair-accessible and standard rides to medical appointments in ${settings.service_area.join(', ')}.`}>
+  <PageHero
+    crumb="Our Rides"
+    eyebrow="Our rides"
+    title='Medical rides, <span class="accent">with or without a wheelchair</span>'
+    lead="Wheelchair-accessible transportation is our specialty, and we’re glad to give rides to people who don’t use a wheelchair too."
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/request-a-ride">Request a Ride</a>
+      <a class="btn btn--outline" href={`tel:${settings.phone_link}`}><Icon name="phone" /> Call {settings.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid grid--2 services">
+      <article class="card service service--main" id="wheelchair">
+        <span class="tag">Our specialty</span>
+        <div class="icon"><Icon name="wheelchair" /></div>
+        <h2 class="h2s">Wheelchair-accessible rides</h2>
+        <p>For riders who use a manual or power wheelchair. The rider stays in their own chair. It rolls into the vehicle and is secured in place for the whole trip, so there’s no transferring to a car seat.</p>
+        <ul class="checklist">
+          <li>Manual and power wheelchairs</li>
+          <li>Let us know about extra-wide chairs so we can confirm the fit</li>
+          <li>Help getting in and out of the vehicle</li>
+        </ul>
+      </article>
+      <article class="card service" id="standard">
+        <div class="icon"><Icon name="van" /></div>
+        <h2 class="h2s">Rides without a wheelchair</h2>
+        <p>For riders who can walk to the vehicle on their own or with a little help, including people who use a cane or walker. Sometimes called ambulatory rides.</p>
+        <ul class="checklist">
+          <li>A steady arm from the door to the vehicle</li>
+          <li>Room for a cane or folding walker</li>
+          <li>The same care and on-time planning as every Andar ride</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">With every ride</span>
+        <h2>A ride planned around the rider</h2>
+      </div>
+      <div class="grid grid--4">
+        {included.map((i) => (
+          <div class="card">
+            <div class="icon"><Icon name={i.icon} /></div>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Good to know</span>
+        <h2>Is Andar the right ride for you?</h2>
+        <p>We’re a good fit if the rider:</p>
+        <ul class="checklist">
+          <li>Needs a ride to or from a non-emergency medical visit</li>
+          <li>Is medically stable for travel and doesn’t need a stretcher or medical care on the way</li>
+          <li>Is picked up or dropped off in our <a href="/service-area">service area</a> (or you’ve checked with us first)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>We don’t currently provide</h3>
+        <ul class="checklist not">
+          <li>Stretcher or gurney transportation</li>
+          <li>Emergency or ambulance service. For emergencies, call 911</li>
+        </ul>
+        <p class="small">Not sure? Call us. We’re happy to talk it through and point you in the right direction.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Before your ride</span>
+        <h2>Help us plan the right ride</h2>
+        <p class="lead">When you request a ride, these details help us make sure the trip is safe and on time:</p>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><h3>Mobility needs</h3><p>Whether the rider uses a wheelchair (manual, power, or extra-wide), a walker, or a cane, or needs no help at all.</p></div>
+        <div class="card"><h3>Pickup details</h3><p>Steps, ramps, gate codes, or which entrance to use at a home or facility.</p></div>
+        <div class="card"><h3>Appointment timing</h3><p>The check-in time, and for round trips, when you expect the visit to end.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .services { align-items: stretch; }
+  .service { position: relative; padding: 2.2rem; }
+  .service--main { border: 2px solid var(--blue); }
+  .tag {
+    position: absolute; top: 1.4rem; right: 1.4rem;
+    background: var(--blue); color: var(--white);
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.04em;
+    padding: 0.3rem 0.8rem; border-radius: 999px;
+  }
+  .h2s { font-size: 1.6rem; }
+  .two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: start; }
+  .not li::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6aa5' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
+  }
+  .small { font-size: 1rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,13 @@
+---
+import { faqs } from '../lib/settings.js';
+interface Props { homeOnly?: boolean }
+const list = Astro.props.homeOnly ? faqs.filter((f) => f.home) : faqs;
+---
+<div class="faq">
+  {list.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>

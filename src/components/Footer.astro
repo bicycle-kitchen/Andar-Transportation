@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/logo-horizontal-white.png';
+import Icon from './Icon.astro';
+import { settings } from '../lib/settings.js';
+import { nav } from '../lib/nav.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <Image src={logoWhite} alt={settings.business_name} width={230} />
+      <p>Veteran-owned medical transportation, specializing in wheelchair-accessible rides, in {settings.region_name}.</p>
+      <a class="btn btn--light" href="/request-a-ride">Request a Ride</a>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/request-a-ride">Request a Ride</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><Icon name="phone" /><a href={`tel:${settings.phone_link}`}>{settings.phone}</a></li>
+        <li><Icon name="mail" /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        <li><Icon name="clock" /><span>{settings.availability_note}</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Service area</h2>
+      <ul>
+        {settings.service_area.map((city) => <li>{city}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap legal">
+    <p><strong>Not an ambulance service.</strong> If someone needs emergency medical help, call 911.</p>
+    <p>© {year} {settings.business_name}. Veteran-owned and locally operated.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: #d8e6f3; padding: 4rem 0 2rem; }
+  .cols {
+    display: grid; gap: 2.5rem;
+    grid-template-columns: 1.4fr 1fr 1.3fr 1fr;
+  }
+  .about :global(img) { width: 230px; height: auto; margin-bottom: 1.2rem; }
+  .about p { max-width: 22rem; }
+  h2 { color: var(--white); font-size: 1.1rem; letter-spacing: 0.02em; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 0.55rem; }
+  a { color: #d8e6f3; text-decoration: none; }
+  a:hover { color: var(--white); text-decoration: underline; }
+  a.btn { color: var(--navy); }
+  a.btn:hover { text-decoration: none; }
+  .contact li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .contact :global(svg) { width: 18px; height: 18px; flex-shrink: 0; margin-top: 0.3rem; color: var(--sky); }
+  .site-footer :focus-visible { outline-color: var(--sky); }
+  .legal {
+    margin-top: 3rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+    font-size: 1rem;
+  }
+  .legal p { margin: 0; }
+  .legal strong { color: var(--white); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cols { grid-template-columns: 1fr; } }
+</style>

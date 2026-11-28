@@ -1,0 +1,22 @@
+---
+// The four steps of requesting a ride. Used on the home and how-it-works pages.
+const steps = [
+  { title: 'Send a request', text: 'Use the online form, or call us.' },
+  { title: 'We check the schedule', text: 'Angel makes sure the time and the ride are a good fit.' },
+  { title: 'We confirm with you', text: 'We call, text, or email you with the pickup time and price.' },
+  { title: 'Ride day', text: 'We pick you up, get you there, and bring you home on round trips.' },
+];
+---
+<ol class="grid grid--4 steps">
+  {steps.map((s, i) => (
+    <li class="card step">
+      <span class="step__num" aria-hidden="true">{i + 1}</span>
+      <h3><span class="visually-hidden">Step {i + 1}: </span>{s.title}</h3>
+      <p>{s.text}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { list-style: none; padding: 0; margin: 0; }
+</style>

@@ -1,0 +1,46 @@
+# Frequently asked questions. Shown on the FAQ page (all) and the home page (the ones marked home: true).
+# Each answer is plain text; keep them short and friendly.
+
+questions:
+  - q: What is non-emergency medical transportation (NEMT)?
+    a: NEMT is a scheduled ride to or from a medical appointment for someone who doesn't need an ambulance but does need help getting there safely. Andar provides these rides for people who use a wheelchair and for people who don’t.
+
+  - q: Do you provide rides for people who don't use a wheelchair?
+    a: Yes. Wheelchair-accessible rides are our specialty, but we also give rides to people who can walk to the vehicle, including those who use a cane or walker.
+
+  - q: Which areas do you serve?
+    a: Our regular service area is Murrieta, Temecula, Menifee, Wildomar, and Lake Elsinore. If your pickup or appointment is outside these cities, ask us. We'll tell you if we can make the trip.
+
+  - q: How do I request a ride?
+    a: Fill out the short Request a Ride form or call us. Tell us the pickup address, the appointment time and location, whether the rider uses a wheelchair, and whether you need a ride home.
+
+  - q: Is my ride booked once I send the request?
+    a: Not yet. A request lets us check the schedule. We'll call, text, or email you to confirm the pickup time and price. Your ride is booked once you hear back from us.
+
+  - q: How far ahead should I request a ride?
+    a: At least 24 hours ahead whenever you can. Same-day requests are sometimes possible, so call us to check.
+    home: true
+
+  - q: Can a family member or caregiver ride along?
+    a: Usually, yes. Let us know in your request how many people will ride along so we can plan for the space.
+    home: true
+
+  - q: Do you offer round trips?
+    a: Yes. Choose "Round trip" on the request form. If you know when the appointment will end, add the return time. If not, you can call us when you're ready.
+
+  - q: Can you set up rides for regular appointments like dialysis or physical therapy?
+    a: Yes, ask about recurring rides. Mention the schedule (for example, "Mondays, Wednesdays, and Fridays at 7 am") in your request and we'll see what we can set up.
+
+  - q: What kinds of wheelchairs can you transport?
+    a: Tell us whether it's a manual or power wheelchair, and if it's extra-wide. That helps us confirm it fits safely in the vehicle before the day of the ride.
+
+  - q: How much does a ride cost?
+    a: The price depends on the distance, whether it's one-way or round trip, and any waiting time. We'll tell you the cost when we confirm your ride, before anything is booked.
+    home: true
+
+  - q: What if my appointment runs late?
+    a: Appointments run long sometimes. Call or text us when you're close to finishing and we'll work out the return pickup.
+    home: true
+
+  - q: Do you provide emergency transportation?
+    a: No. Andar is not an ambulance service. If someone needs urgent medical help, call 911.

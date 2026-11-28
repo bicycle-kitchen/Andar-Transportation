@@ -1,0 +1,12 @@
+// Tells Cloudflare how to serve the site.
+{
+  "name": "andar-transportation-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Show our own "page not found" screen for addresses that don't exist.
+    "not_found_handling": "404-page"
+  },
+  // Lets Cloudflare build a separate test copy from the preview branch.
+  "previews": {}
+}

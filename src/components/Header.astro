@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal.png';
+import Icon from './Icon.astro';
+import { settings } from '../lib/settings.js';
+import { nav } from '../lib/nav.js';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label={`${settings.business_name} home`}>
+      <Image src={logo} alt="" width={235} loading="eager" />
+    </a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="open"><Icon name="menu" /></span>
+      <span class="shut"><Icon name="close" /></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      <div class="actions">
+        <a class="phone" href={`tel:${settings.phone_link}`}>
+          <Icon name="phone" />
+          <span>{settings.phone}</span>
+        </a>
+        <a class="btn btn--primary" href="/request-a-ride" aria-current={path === '/request-a-ride' ? 'page' : undefined}>Request a Ride</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: saturate(160%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 1rem; min-height: 84px; }
+  .brand { flex-shrink: 0; display: block; padding: 6px 0; }
+  .brand :global(img) { width: 210px; height: auto; }
+
+  .nav { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+  .nav ul { list-style: none; display: flex; gap: 0.3rem; margin: 0; padding: 0; }
+  .nav ul a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding: 0 0.6rem; border-radius: 999px;
+    color: var(--navy); font-weight: 600; text-decoration: none; font-size: 1rem;
+    white-space: nowrap;
+  }
+  .nav ul a:hover { background: var(--tint); color: var(--navy); }
+  .nav ul a[aria-current='page'] { background: var(--tint); color: var(--blue); }
+
+  .actions { display: flex; align-items: center; gap: 0.8rem; }
+  .phone {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px;
+    color: var(--navy); font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .phone :global(svg) { width: 18px; height: 18px; color: var(--blue); }
+  .actions .btn { white-space: nowrap; }
+
+  .menu-btn {
+    display: none; margin-left: auto;
+    width: 48px; height: 48px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--white); color: var(--navy);
+    cursor: pointer; place-items: center;
+  }
+  .menu-btn :global(svg) { width: 26px; height: 26px; }
+  .menu-btn .shut { display: none; }
+  .menu-btn[aria-expanded='true'] .open { display: none; }
+  .menu-btn[aria-expanded='true'] .shut { display: block; }
+  .menu-btn span { line-height: 0; }
+
+  @media (max-width: 1240px) {
+    .nav ul a { padding: 0 0.55rem; font-size: 0.95rem; }
+    .phone span { display: none; }
+  }
+  @media (max-width: 1080px) {
+    .brand :global(img) { width: 180px; }
+    .menu-btn { display: grid; }
+    .nav {
+      display: none;
+      position: absolute; left: 0; right: 0; top: 100%;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      flex-direction: column; align-items: stretch;
+      padding: 1rem 1.25rem 1.5rem; gap: 1rem;
+    }
+    .nav.is-open { display: flex; }
+    .nav ul { flex-direction: column; gap: 0.2rem; }
+    .nav ul a { width: 100%; padding: 0 1rem; font-size: 1.1rem; min-height: 52px; }
+    .actions { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+    .phone { justify-content: center; border: 2px solid var(--blue); border-radius: 999px; min-height: 48px; }
+    .phone span { display: inline; }
+  }
+</style>
+
+<script>
+  // Phone menu: open/close with the ☰ button, close on Escape or after choosing a link.
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+    nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  }
+</script>

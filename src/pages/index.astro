@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Steps from '../components/Steps.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import heart from '../assets/heart.png';
+import { settings } from '../lib/settings.js';
+
+const trips = [
+  { icon: 'doctor', title: 'Doctor & specialist visits' },
+  { icon: 'activity', title: 'Therapy & rehab' },
+  { icon: 'hospital', title: 'Hospital discharges' },
+  { icon: 'droplet', title: 'Dialysis' },
+  { icon: 'heart', title: 'Surgery & recovery' },
+  { icon: 'calendar', title: 'Regular weekly visits' },
+];
+
+const why = [
+  { icon: 'shield', title: 'Veteran-owned', text: 'Founded and run by Angel, a U.S. military veteran.' },
+  { icon: 'heart', title: 'Patient and caring', text: 'Respectful help from the door to the vehicle and back. We never rush.' },
+  { icon: 'check', title: 'Safety first', text: 'Every rider is settled in, and every wheelchair secured, before we move.' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="eyebrow">Non-emergency medical transportation</span>
+        <h1>Rides to medical appointments in <span class="accent">{settings.region_name}</span></h1>
+        <p class="lead">Safe, caring rides to your appointments, with or without a wheelchair.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/request-a-ride">Request a Ride <Icon name="arrow" /></a>
+          <a class="btn btn--outline" href={`tel:${settings.phone_link}`}><Icon name="phone" /> Call {settings.phone}</a>
+        </div>
+        <ul class="trust">
+          <li><Icon name="wheelchair" /> Wheelchair-accessible</li>
+          <li><Icon name="shield" /> Veteran-owned</li>
+          <li><Icon name="pin" /> Local to 5+ cities</li>
+        </ul>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="ring ring--1"></div>
+        <div class="ring ring--2"></div>
+        <Image src={heart} alt="" width={420} class="hero__heart" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Our rides -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Our rides</span>
+        <h2>Two ways to ride</h2>
+      </div>
+      <div class="grid grid--2 rides">
+        <a class="card ride ride--main" href="/rides#wheelchair">
+          <span class="tag">Our specialty</span>
+          <div class="icon"><Icon name="wheelchair" /></div>
+          <h3>Wheelchair-accessible rides</h3>
+          <p>Stay in your own wheelchair. It’s secured in place for the whole trip.</p>
+          <span class="more">Learn more <Icon name="arrow" /></span>
+        </a>
+        <a class="card ride" href="/rides#standard">
+          <div class="icon"><Icon name="users" /></div>
+          <h3>Rides without a wheelchair</h3>
+          <p>For riders who walk, or use a cane or walker. We’ll lend a steady arm.</p>
+          <span class="more">Learn more <Icon name="arrow" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we help -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Where we take you</span>
+        <h2>Rides for every kind of medical visit</h2>
+      </div>
+      <ul class="tiles">
+        {trips.map((t) => (
+          <li><span class="icon"><Icon name={t.icon} /></span>{t.title}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>Requesting a ride is simple</h2>
+      </div>
+      <Steps />
+      <div class="btn-row center-row">
+        <a class="btn btn--primary" href="/request-a-ride">Request a Ride</a>
+        <a class="btn btn--outline" href="/how-it-works">More about the process</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Andar -->
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Why Andar</span>
+        <h2>Reliable rides, transported with care.</h2>
+      </div>
+      <div class="grid why">
+        {why.map((w) => (
+          <div class="card">
+            <div class="icon"><Icon name={w.icon} /></div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="section">
+    <div class="wrap area">
+      <div>
+        <span class="eyebrow">Service area</span>
+        <h2>Where we provide rides</h2>
+        <p>Outside these cities? Call us and we’ll let you know if we can make the trip.</p>
+      </div>
+      <ul class="chips">
+        {settings.service_area.map((city) => <li><Icon name="pin" /> {city}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <FaqList homeOnly />
+      <p class="center"><a href="/faq">See all questions</a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(81, 180, 219, 0.18), transparent 40%),
+      linear-gradient(180deg, var(--tint-2), var(--white));
+    padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 4.5rem);
+    overflow: hidden;
+  }
+  .hero__grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+  .hero h1 { margin-bottom: 0.5em; }
+  .hero .lead { font-size: 1.35rem; }
+
+  .trust { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; padding: 0; margin: 2rem 0 0; }
+  .trust li { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--navy); }
+  .trust :global(svg) { width: 22px; height: 22px; color: var(--blue); }
+
+  .hero__art { position: relative; aspect-ratio: 1; max-width: 420px; margin-inline: auto; width: 100%; display: grid; place-items: center; }
+  .ring { position: absolute; border-radius: 50%; }
+  .ring--1 { inset: 0; background: var(--tint); }
+  .ring--2 { inset: 13%; background: var(--white); box-shadow: var(--shadow); }
+  .hero__art :global(.hero__heart) { position: relative; width: 56%; height: auto; }
+
+  .rides { max-width: 980px; margin-inline: auto; }
+  .ride { position: relative; display: block; text-decoration: none; color: var(--ink); transition: border-color 0.15s, transform 0.15s; }
+  .ride:hover { border-color: var(--blue); color: var(--ink); }
+  .ride--main { border: 2px solid var(--blue); }
+  .ride h3 { font-size: 1.4rem; }
+  .tag {
+    position: absolute; top: 1.4rem; right: 1.4rem;
+    background: var(--blue); color: var(--white);
+    font-size: 0.9rem; font-weight: 700;
+    padding: 0.3rem 0.8rem; border-radius: 999px;
+  }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--blue); }
+  .more :global(svg) { width: 18px; height: 18px; }
+
+  .tiles {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .tiles li {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.3rem; font-weight: 700; font-size: 1.1rem; color: var(--navy);
+  }
+  .tiles .icon { margin: 0; flex-shrink: 0; }
+
+  .center-row { justify-content: center; margin-top: 2.5rem; }
+
+  .why { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .why { grid-template-columns: 1fr; } }
+
+  .area { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .area .chips { justify-content: center; }
+  .area .chips li { font-size: 1.1rem; padding: 0.8rem 1.3rem; }
+
+  @media (max-width: 900px) {
+    .hero__grid, .area { grid-template-columns: 1fr; }
+    .hero__art { max-width: 300px; }
+    .area .chips { justify-content: flex-start; }
+  }
+</style>

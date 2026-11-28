@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { settings } from '../lib/settings.js';
+---
+<Base title="How It Works" description="How to request a ride with Andar Transportation, from sending a request to ride day.">
+  <PageHero
+    crumb="How It Works"
+    eyebrow="The request process"
+    title='How to request a ride with <span class="accent">Andar</span>'
+    lead="Requesting a ride takes a few minutes. We check our schedule, then confirm the details with you before anything is booked."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <Steps />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Step 1 in detail</span>
+        <h2>What to have ready</h2>
+        <p>Whether you use the form or call, we’ll ask for:</p>
+        <ul class="checklist">
+          <li>The rider’s name and the best phone number to reach you</li>
+          <li>The pickup address</li>
+          <li>The appointment date and time</li>
+          <li>The appointment location (facility name and address)</li>
+          <li>Whether the rider uses a wheelchair (manual, power, or extra-wide), a walker, or a cane</li>
+          <li>One-way or round trip, and the return time if you know it</li>
+          <li>Anything that helps at pickup: stairs, gate codes, which entrance</li>
+        </ul>
+        <p class="notice"><strong>Please don’t include medical details</strong> like diagnoses or medications. We only need what’s required to plan the ride.</p>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h3>Request online</h3>
+          <p>The quickest way to send all the details at once. Takes about 3 minutes.</p>
+          <a class="btn btn--primary" href="/request-a-ride">Request a Ride</a>
+        </div>
+        <div class="card">
+          <h3>Or call us</h3>
+          <p>Prefer to talk? We can take your request over the phone.</p>
+          <a class="btn btn--outline" href={`tel:${settings.phone_link}`}>Call {settings.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Steps 2–4 in detail</span>
+        <h2>After you send a request</h2>
+      </div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3>We review it</h3>
+          <p>Angel checks the schedule, the route, and the rider’s mobility needs. If anything is unclear, we’ll reach out with a quick question.</p>
+        </div>
+        <div class="card">
+          <h3>We confirm it</h3>
+          <p>We contact you the way you prefer (call, text, or email) with the pickup time and price. <strong>A request isn’t a booking</strong>. Your ride is booked once we confirm.</p>
+        </div>
+        <div class="card">
+          <h3>We ride</h3>
+          <p>On ride day, we arrive at the confirmed pickup time, help the rider into the vehicle (securing the wheelchair if there is one), and head to the appointment.</p>
+        </div>
+      </div>
+      <p class="notice timing"><strong>Tip:</strong> Send requests at least 24 hours ahead when you can. For same-day rides, please call, since we can’t always see a same-day request in time.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to request a ride?" />
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: start; }
+  .side { display: grid; gap: 1.4rem; }
+  .timing { margin-top: 2rem; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,28 @@
+# Site-wide settings. Change these and every page updates.
+#
+# ⚠️ PLACEHOLDERS: phone and email below are NOT real yet.
+#    Replace them with Angel's real business phone and email before the site goes live.
+
+business_name: Andar Transportation
+
+phone: "(951) 000-0000"        # PLACEHOLDER – shown on the site
+phone_link: "+19510000000"     # PLACEHOLDER – same number, digits only, used for tap-to-call
+email: "rides@andartransportation.com"   # PLACEHOLDER – confirm the real address
+
+# Short line about when to reach out (shown near the phone number).
+availability_note: "Rides by request. Please send requests at least 24 hours ahead when you can."
+
+# Cities in the regular service area (shown as chips on the home and service-area pages).
+service_area:
+  - Murrieta
+  - Temecula
+  - Menifee
+  - Wildomar
+  - Lake Elsinore
+
+region_name: "Southwest Riverside County"
+
+# Where the Request a Ride form sends requests.
+# ⚠️ Leave empty until a form service is chosen (for example Bambi's request form).
+#    While empty, the form shows a "please call us" message instead of sending, so no request is lost.
+request_form_action: ""

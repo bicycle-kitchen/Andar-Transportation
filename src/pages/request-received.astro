@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { settings } from '../lib/settings.js';
+---
+<Base title="Request received">
+  <section class="section">
+    <div class="wrap thanks">
+      <div class="badge"><Icon name="check" /></div>
+      <h1>Thanks, we got your request</h1>
+      <p class="lead">We’ll review the trip and contact you to confirm the pickup time and price. <strong>Your ride is booked once you hear back from us.</strong></p>
+      <p>Need a ride soon, or want to add something? Call us at <a href={`tel:${settings.phone_link}`}>{settings.phone}</a>.</p>
+      <p class="notice">If this is a medical emergency, please call 911.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Back to the home page</a>
+        <a class="btn btn--outline" href="/request-a-ride">Request another ride</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks { max-width: 44rem; text-align: center; }
+  .thanks .lead { margin-inline: auto; }
+  .badge {
+    width: 84px; height: 84px; border-radius: 50%;
+    display: grid; place-items: center; margin: 0 auto 1.5rem;
+    background: var(--tint); color: var(--blue);
+  }
+  .badge :global(svg) { width: 44px; height: 44px; }
+  .btn-row { justify-content: center; }
+  .notice { text-align: left; display: inline-block; }
+</style>

@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import heart from '../assets/heart.png';
+import { settings } from '../lib/settings.js';
+
+const values = [
+  { icon: 'shield', title: 'Safety first', text: 'Every rider is settled in and every wheelchair secured before we move. We never rush.' },
+  { icon: 'heart', title: 'Dignity and respect', text: 'We treat every rider the way we’d want our own family treated.' },
+  { icon: 'clock', title: 'Reliability', text: 'We confirm every ride ahead of time and keep you posted if anything changes.' },
+  { icon: 'users', title: 'Community', text: `We live and work in ${settings.region_name}. These are our neighbors.` },
+];
+---
+<Base title="About Us" description="Andar Transportation is a veteran-owned medical transportation provider, specializing in wheelchair-accessible rides, in Southwest Riverside County.">
+  <PageHero
+    crumb="About"
+    eyebrow="About Andar"
+    title='Veteran-owned. <span class="accent">Community-driven.</span>'
+    lead={`Andar Transportation is a veteran-owned non-emergency medical transportation provider proudly serving ${settings.service_area.slice(0, -1).join(', ')}, and ${settings.service_area.at(-1)}.`}
+  />
+
+  <section class="section">
+    <div class="wrap story">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Getting you there, with care</h2>
+        <p>Andar was founded by Angel, a U.S. military veteran, to give people in our community a safe, dependable way to reach their medical care.</p>
+        <p>Missing an appointment because there’s no way to get there shouldn’t happen. For someone who uses a wheelchair or needs a little help walking, the ride itself can be the hardest part of a doctor’s visit. We take that part off your plate.</p>
+        <p><em>Andar</em> means “to go” or “to walk” in Spanish. It’s a reminder of what we’re here to do: help people get where they need to go.</p>
+      </div>
+      <div class="story__art" aria-hidden="true">
+        <Image src={heart} alt="" width={360} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">What we stand for</span>
+        <h2>Our promise to every rider</h2>
+      </div>
+      <div class="grid grid--4">
+        {values.map((v) => (
+          <div class="card">
+            <div class="icon"><Icon name={v.icon} /></div>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+  .story__art {
+    aspect-ratio: 1; border-radius: 50%;
+    background: var(--tint);
+    display: grid; place-items: center;
+    max-width: 380px; width: 100%; margin-inline: auto;
+  }
+  .story__art :global(img) { width: 58%; height: auto; }
+  @media (max-width: 860px) { .story { grid-template-columns: 1fr; } .story__art { max-width: 260px; } }
+</style>

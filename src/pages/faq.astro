@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { settings } from '../lib/settings.js';
+---
+<Base title="FAQ" description="Answers to common questions about Andar Transportation's medical rides.">
+  <PageHero
+    crumb="FAQ"
+    eyebrow="Questions & answers"
+    title='Frequently asked <span class="accent">questions</span>'
+    lead="Quick answers about requesting a ride, our service area, and what to expect."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <FaqList />
+      <p class="center more">Still have a question? Call us at <a href={`tel:${settings.phone_link}`}>{settings.phone}</a> or email <a href={`mailto:${settings.email}`}>{settings.email}</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .more { margin-top: 2rem; }
+</style>
