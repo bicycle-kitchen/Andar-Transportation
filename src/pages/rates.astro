@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { rates } from '../lib/settings.js';
+// Prices live in src/content/rates.yml
+const trips = [
+  { key: 'one_way', label: 'One way' },
+  { key: 'round_trip', label: 'Round trip' },
+];
+---
+<Base title="Rates" description="Andar Transportation's private-pay rates for wheelchair-accessible rides and rides without a wheelchair, with no surprises.">
+  <PageHero
+    crumb="Rates"
+    eyebrow="Private-pay rates"
+    title='Clear, upfront <span class="accent">rates</span>'
+    lead="Transparent rates and personalized service. Here’s what a ride costs when you pay directly, so you know what to expect before you call."
+  >
+    <p class="langs"><Icon name="check" /> Veteran-owned · We speak English and Spanish</p>
+  </PageHero>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="rate-list">
+        {rates.services.map((s) => (
+          <article class={`card rate${s.id === 'wheelchair' ? ' rate--main' : ''}`} aria-labelledby={`rate-${s.id}`}>
+            <div class="rate__head">
+              <div class="icon"><Icon name={s.id === 'wheelchair' ? 'wheelchair' : 'van'} /></div>
+              <div>
+                <h2 id={`rate-${s.id}`}>{s.name}</h2>
+                <p>{s.note}</p>
+              </div>
+            </div>
+            <div class="rate__prices">
+              {trips.map((t) => (
+                <div class="price">
+                  <h3>{t.label}</h3>
+                  <p class="amount">{s[t.key].price}</p>
+                  <ul>
+                    {s[t.key].includes.map((i: string) => <li>{i}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="grid grid--2 below">
+        <div class="card">
+          <h2 class="h2s">Extras</h2>
+          <dl class="extras">
+            {rates.extras.map((e) => (
+              <div><dt>{e.label}</dt><dd>{e.price}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div class="card companion">
+          <div class="icon"><Icon name="heart" /></div>
+          <h2 class="h2s">Companions ride free</h2>
+          <p>{rates.companion}</p>
+        </div>
+      </div>
+
+      <p class="notice fine">{rates.fine_print}</p>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to request a ride?" text="Send a quick request and we’ll confirm the pickup time and your final price before anything is booked." />
+</Base>
+
+<style>
+  .langs { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--navy); margin: 0.4rem 0 0; }
+  .langs :global(svg) { width: 22px; height: 22px; color: var(--blue); flex-shrink: 0; }
+
+  .rate-list { display: grid; gap: 1.6rem; }
+  .rate { padding: clamp(1.4rem, 4vw, 2.2rem); }
+  .rate--main { border: 2px solid var(--blue); }
+  .rate__head { display: flex; gap: 1.1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+  .rate__head .icon { margin: 0; flex-shrink: 0; }
+  .rate__head h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+  .rate__head p { margin: 0; }
+
+  .rate__prices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .price { background: var(--tint); border-radius: var(--radius-sm); padding: 1.3rem 1.5rem; }
+  .price h3 {
+    font-size: 0.92rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue); margin: 0 0 0.3rem;
+  }
+  .amount { font-size: clamp(2.4rem, 6vw, 3.2rem); font-weight: 800; color: var(--navy); line-height: 1.1; margin: 0 0 0.6rem; letter-spacing: -0.02em; }
+  .price ul { list-style: none; padding: 0; margin: 0; }
+  .price li { line-height: 1.5; margin-bottom: 0.2rem; }
+
+  .below { margin-top: 1.6rem; }
+  .h2s { font-size: 1.5rem; }
+  .extras { margin: 0; }
+  .extras div {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--line);
+  }
+  .extras div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .extras dd { margin: 0; font-weight: 700; color: var(--navy); }
+
+  .fine { margin: 1.6rem 0 0; max-width: none; }
+
+  @media (max-width: 560px) {
+    .rate__prices { grid-template-columns: 1fr; }
+    .rate__head { flex-direction: column; gap: 0.8rem; }
+  }
+</style>

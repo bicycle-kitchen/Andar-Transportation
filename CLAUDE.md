@@ -21,7 +21,10 @@ Wildomar, and Lake Elsinore (Southwest Riverside County).
   GitHub, same setup as the Bicycle Kitchen site. `main` is the live site;
   `preview` builds a separate test copy.
 - Editable content: `src/content/settings.yml` (phone, email, cities, form
-  destination) and `src/content/faq.yml`.
+  destination), `src/content/faq.yml`, and `src/content/rates.yml` (private-pay
+  prices, from Angel's rate sheet PDF; feeds /rates and the "from $X" lines on
+  the home and Our Rides cards). The FAQ cost answer repeats the starting prices
+  in plain text, so update it too when rates change.
 - Request form: `src/pages/request-a-ride.astro`. Requests are emailed to Angel
   (andar.transportation@gmail.com) through Web3Forms. The key is
   `web3forms_access_key` in `settings.yml`; while it's empty, submitting shows a

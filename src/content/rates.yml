@@ -1,0 +1,38 @@
+# Private-pay rates. Shown on the Rates page (/rates), and the "from" prices
+# on the home page and Our Rides page come from here too.
+# Change a number here and every page updates. Keep the $ sign.
+# Also update the "How much does a ride cost?" answer in faq.yml, which repeats the starting prices.
+# Source: Andar_Private_Pay_Rates.pdf
+
+services:
+  - id: wheelchair
+    name: Wheelchair-accessible rides
+    note: The rider stays in their own wheelchair, secured for the whole trip.
+    one_way:
+      price: "$65"
+      includes: ["5 miles included", "15 minutes of wait time included"]
+    round_trip:
+      price: "$135"
+      includes: ["15 total miles included", "30 minutes of wait time included"]
+
+  - id: standard
+    name: Rides without a wheelchair
+    note: For riders who walk, or use a cane or walker (sometimes called ambulatory rides).
+    one_way:
+      price: "$45"
+      includes: ["5 miles included", "15 minutes of wait time included"]
+    round_trip:
+      price: "$95"
+      includes: ["15 total miles included", "30 minutes of wait time included"]
+
+extras:
+  - label: Additional miles
+    price: "$3 per mile"
+  - label: Additional wait time
+    price: "$10 per 15 minutes"
+  - label: Recurring appointments
+    price: "Custom quote"
+
+companion: One caregiver or family member can ride along at no extra cost, as long as there's room in the vehicle.
+
+fine_print: These are starting rates. Additional charges may apply. We'll give you the final price before your ride is booked. Rides are subject to availability.

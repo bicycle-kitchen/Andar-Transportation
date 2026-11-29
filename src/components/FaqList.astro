@@ -7,7 +7,7 @@ const list = Astro.props.homeOnly ? faqs.filter((f) => f.home) : faqs;
   {list.map((f) => (
     <details>
       <summary>{f.q}</summary>
-      <p>{f.a}</p>
+      <p>{f.a}{f.link && <> <a href={f.link.href}>{f.link.label}</a></>}</p>
     </details>
   ))}
 </div>

@@ -3,13 +3,14 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { settings } from '../lib/settings.js';
+import { settings, rates } from '../lib/settings.js';
+const price = Object.fromEntries(rates.services.map((r) => [r.id, r]));
 
 const included = [
   { icon: 'users', title: 'Help at pickup and drop-off', text: 'We help the rider from the door to the vehicle, and from the vehicle to the check-in area.' },
   { icon: 'repeat', title: 'One-way or round trip', text: 'Need a ride home too? Add a return trip when you request the ride.' },
   { icon: 'calendar', title: 'Recurring rides', text: 'Regular appointments like dialysis or therapy can be set up on a repeating schedule.' },
-  { icon: 'heart', title: 'Room for a companion', text: 'One family member or caregiver can ride along. Just let us know when you request the ride.' },
+  { icon: 'heart', title: 'Room for a companion', text: 'One family member or caregiver rides along free. Just let us know when you request the ride.' },
 ];
 ---
 <Base title="Our Rides" description={`Wheelchair-accessible and standard rides to medical appointments, shopping, special events, and airports in ${settings.service_area.join(', ')}.`}>
@@ -37,6 +38,7 @@ const included = [
           <li>Let us know about extra-wide chairs so we can confirm the fit</li>
           <li>Help getting in and out of the vehicle</li>
         </ul>
+        <p class="price">One way from <strong>{price.wheelchair.one_way.price}</strong> · Round trip from <strong>{price.wheelchair.round_trip.price}</strong> · <a href="/rates">See rates</a></p>
       </article>
       <article class="card service" id="standard">
         <div class="icon"><Icon name="van" /></div>
@@ -47,6 +49,7 @@ const included = [
           <li>Room for a cane or folding walker</li>
           <li>The same care and on-time planning as every Andar ride</li>
         </ul>
+        <p class="price">One way from <strong>{price.standard.one_way.price}</strong> · Round trip from <strong>{price.standard.round_trip.price}</strong> · <a href="/rates">See rates</a></p>
       </article>
     </div>
   </section>
@@ -142,5 +145,7 @@ const included = [
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6aa5' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E");
   }
   .small { font-size: 1rem; }
+  .price { margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .price strong { color: var(--navy); }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 </style>

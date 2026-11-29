@@ -6,7 +6,8 @@ import Steps from '../components/Steps.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import heart from '../assets/heart.png';
-import { settings } from '../lib/settings.js';
+import { settings, rates } from '../lib/settings.js';
+const from = Object.fromEntries(rates.services.map((r) => [r.id, r.one_way.price]));
 
 const trips = [
   { icon: 'doctor', title: 'Doctor & specialist visits' },
@@ -71,13 +72,13 @@ const why = [
           <div class="icon"><Icon name="wheelchair" /></div>
           <h3>Wheelchair-accessible rides</h3>
           <p>Stay in your own wheelchair. It’s secured in place for the whole trip.</p>
-          <span class="more">Learn more <Icon name="arrow" /></span>
+          <span class="ride__foot"><span class="more">Learn more <Icon name="arrow" /></span><span class="from">From <strong>{from.wheelchair}</strong> one way</span></span>
         </a>
         <a class="card ride" href="/rides#standard">
           <div class="icon"><Icon name="users" /></div>
           <h3>Rides without a wheelchair</h3>
           <p>For riders who walk, or use a cane or walker. We’ll lend a steady arm.</p>
-          <span class="more">Learn more <Icon name="arrow" /></span>
+          <span class="ride__foot"><span class="more">Learn more <Icon name="arrow" /></span><span class="from">From <strong>{from.standard}</strong> one way</span></span>
         </a>
       </div>
     </div>
@@ -208,6 +209,9 @@ const why = [
     font-size: 0.9rem; font-weight: 700;
     padding: 0.3rem 0.8rem; border-radius: 999px;
   }
+  .ride__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; }
+  .from { color: var(--ink); }
+  .from strong { color: var(--navy); font-size: 1.15rem; }
   .more { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--blue); }
   .more :global(svg) { width: 18px; height: 18px; }
 

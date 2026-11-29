@@ -39,7 +39,8 @@ questions:
     a: Tell us whether it's a manual or power wheelchair, and if it's extra-wide. That helps us confirm it fits safely in the vehicle before the day of the ride.
 
   - q: How much does a ride cost?
-    a: The price depends on the distance, whether it's one-way or round trip, and any waiting time. We'll tell you the cost when we confirm your ride, before anything is booked.
+    a: One-way rides start at $65 with a wheelchair and $45 without one. Round trips start at $135 and $95. The price depends on distance and waiting time, and we'll tell you the final price before your ride is booked.
+    link: { href: /rates, label: See all our rates }
     home: true
 
   - q: What if my appointment runs late?
